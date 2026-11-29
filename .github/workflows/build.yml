@@ -1,0 +1,26 @@
+name: Build linesOS 1.00
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install NASM
+        run: sudo apt-get update && sudo apt-get install -y nasm
+
+      - name: Compile linesOS
+        run: |
+          nasm -f bin boot.asm -o boot.bin
+          nasm -f bin shell.asm -o shell.bin
+          dd if=/dev/zero of=linesos.img bs=512 count=2880
+          dd if=boot.bin of=linesos.img conv=notrunc
+          dd if=shell.bin of=linesos.img bs=512 seek=1 conv=notrunc
+
+      - name: Upload Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: linesOS-1.00-image
+          path: linesos.img
