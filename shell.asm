@@ -20,7 +20,7 @@ draw_desktop:
     mov ax, 0x1F20      ; Белый текст на синем фоне (пробел)
     rep stosw
 
-    ; Верхняя панель (шапка linesOS 1.0)
+    ; Верхняя панель (шапка linesOS 1.00)
     xor di, di
     mov cx, 80
     mov ax, 0x7020      ; Чёрный текст на сером фоне
@@ -77,7 +77,7 @@ main_loop:
     je run_calc
     jmp main_loop
 
-; --- ЛОГИКА КАЛЬКУЛЯТОРА (однозначные числа для примера, напр. 5+3) ---
+; --- ЛОГИКА КАЛЬКУЛЯТОРА ---
 run_calc:
     mov dh, 11
     mov dl, 22
@@ -251,7 +251,7 @@ put_char:
     ret
 
 ; --- ДАННЫЕ ---
-title_str  db 'linesOS 1.0  |  [C] Calculator', 0
+title_str  db 'linesOS 1.00  |  [C] Calculator', 0
 calc_title db ' Calculator ', 0
 calc_help1 db 'Press C to calculate', 0
 calc_help2 db 'Example: type 5 + 3', 0
